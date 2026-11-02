@@ -64,6 +64,10 @@ focus_pane_down = "prefix+j"
 focus_pane_up = "prefix+k"
 focus_pane_right = "prefix+l"
 
+# Navigate mode: J/K 上下切換 workspace (j/k 留給 pane)
+navigate_workspace_up = "shift+k"
+navigate_workspace_down = "shift+j"
+
 # Moving window (tmux: C-S-Left / C-S-Right)
 move_tab_previous = "ctrl+shift+left"
 move_tab_next = "ctrl+shift+right"
