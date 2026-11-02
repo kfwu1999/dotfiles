@@ -1,0 +1,115 @@
+#-------------------------------------------------------------------------------
+#  herdr config — keybindings mirror tmux/.tmux.conf as closely as possible
+#  tmux window  -> herdr tab
+#  tmux session -> herdr workspace
+#  Full reference: `herdr --default-config`
+#-------------------------------------------------------------------------------
+onboarding = false
+
+
+#-------------------------------------------------------------------------------
+#  - Theme
+#-------------------------------------------------------------------------------
+[theme]
+name = "gruvbox"
+
+
+#-------------------------------------------------------------------------------
+#  - Terminal
+#-------------------------------------------------------------------------------
+[terminal]
+# 新 pane/tab 沿用目前 pane 的路徑 (tmux: -c "#{pane_current_path}")
+new_cwd = "follow"
+
+
+#-------------------------------------------------------------------------------
+#  - Key Bindings
+#-------------------------------------------------------------------------------
+[keys]
+# Action key (tmux: prefix C-t)
+prefix = "ctrl+t"
+
+# Reload settings (tmux: prefix r)
+reload_config = "prefix+r"
+resize_mode = "prefix+shift+r"
+
+# tmux default bindings
+help = "prefix+?"
+detach = "prefix+d"
+new_tab = "prefix+c"
+previous_tab = "prefix+p"
+next_tab = "prefix+n"
+switch_tab = "prefix+1..9"
+rename_tab = "prefix+comma"
+close_tab = "prefix+ampersand"
+close_pane = "prefix+x"
+zoom = "prefix+z"
+last_pane = "prefix+semicolon"
+cycle_pane_next = "prefix+tab"
+cycle_pane_previous = "prefix+shift+tab"
+workspace_picker = "prefix+s"
+rename_workspace = "prefix+$"
+previous_workspace = "prefix+("
+next_workspace = "prefix+)"
+settings = "prefix+shift+s"
+# 讓出 prefix+o 給 open current directory
+open_notification_target = "prefix+shift+o"
+
+# Copy mode (tmux: prefix [) -> 在 $EDITOR 開 scrollback
+edit_scrollback = "prefix+["
+
+# vim-like pane switching (tmux: prefix h/j/k/l)
+focus_pane_left = "prefix+h"
+focus_pane_down = "prefix+j"
+focus_pane_up = "prefix+k"
+focus_pane_right = "prefix+l"
+
+# Moving window (tmux: C-S-Left / C-S-Right)
+move_tab_previous = "ctrl+shift+left"
+move_tab_next = "ctrl+shift+right"
+
+# Resizing pane (tmux: prefix arrows)
+resize_pane_left = "prefix+left"
+resize_pane_down = "prefix+down"
+resize_pane_up = "prefix+up"
+resize_pane_right = "prefix+right"
+
+# More Intuitive Split Commands (tmux: prefix \ 與 prefix -)
+split_vertical = "prefix+backslash"
+split_horizontal = "prefix+minus"
+
+# Open current directory (tmux: prefix o)
+[[keys.command]]
+key = "prefix+o"
+type = "shell"
+command = 'open "$HERDR_ACTIVE_PANE_CWD"'
+
+# Kill all other panes in current tab (tmux: prefix e -> kill-pane -a)
+[[keys.command]]
+key = "prefix+e"
+type = "shell"
+command = '''herdr pane list --workspace "$HERDR_ACTIVE_WORKSPACE_ID" | jq -r --arg tab "$HERDR_ACTIVE_TAB_ID" --arg pane "$HERDR_ACTIVE_PANE_ID" '.result.panes[] | select(.tab_id == $tab and .pane_id != $pane) | .pane_id' | xargs -n1 herdr pane close'''
+
+
+#-------------------------------------------------------------------------------
+#  - UI (tmux-like look)
+#-------------------------------------------------------------------------------
+[ui]
+# tmux 的 c 直接開新 window, 不問名字
+prompt_new_tab_name = false
+# tab bar 放下面, 對應 tmux status bar
+tab_bar_position = "bottom"
+# tmux 風格分隔線: 無外框, pane 之間共用邊線
+pane_outer_borders = false
+pane_gaps = false
+
+
+#-------------------------------------------------------------------------------
+#  - Session (tmux-resurrect / tmux-continuum)
+#-------------------------------------------------------------------------------
+[session]
+resume_agents_on_restore = true
+
+[experimental]
+# 重啟 server 後還原 pane 畫面歷史
+pane_history = true

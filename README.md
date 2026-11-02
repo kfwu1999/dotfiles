@@ -37,6 +37,10 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 See [docs/nvim.md](docs/nvim.md) for requirements, installation, and updating an existing machine.
 Keymaps are listed in [docs/keymaps.md](docs/keymaps.md).
 
+### herdr
+[herdr](https://herdr.dev) config lives in `herdr/config.toml`; keybindings mirror `tmux/.tmux.conf` (prefix `C-t`).
+The `prefix e` binding (kill other panes) requires `jq`.
+
 ### zsh installation
 #### Ubuntu
 ```
@@ -55,6 +59,7 @@ Use `deploy.sh` to symlink configs into place:
 # Deploy a specific target
 ./deploy.sh nvim
 ./deploy.sh tmux
+./deploy.sh herdr
 ./deploy.sh git
 ./deploy.sh zsh
 ```

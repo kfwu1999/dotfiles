@@ -25,6 +25,12 @@ deploy_tmux() {
   link "$DOTFILES_DIR/tmux/.tmux.gruvbox.conf" "$HOME/.tmux.gruvbox.conf"
 }
 
+deploy_herdr() {
+  echo "==> herdr"
+  mkdir -p "$HOME/.config/herdr"
+  link "$DOTFILES_DIR/herdr/config.toml" "$HOME/.config/herdr/config.toml"
+}
+
 deploy_nvim() {
   echo "==> nvim"
   mkdir -p "$HOME/.config"
@@ -39,14 +45,15 @@ deploy_zsh() {
 TARGET="${1:-all}"
 
 case "$TARGET" in
-  all)  deploy_git; deploy_tmux; deploy_nvim; deploy_zsh ;;
+  all)  deploy_git; deploy_tmux; deploy_herdr; deploy_nvim; deploy_zsh ;;
   git)  deploy_git ;;
   tmux) deploy_tmux ;;
+  herdr) deploy_herdr ;;
   nvim) deploy_nvim ;;
   zsh)  deploy_zsh ;;
   *)
     echo "Unknown target: $TARGET"
-    echo "Usage: $0 [all|git|tmux|nvim|zsh]"
+    echo "Usage: $0 [all|git|tmux|herdr|nvim|zsh]"
     exit 1
     ;;
 esac
