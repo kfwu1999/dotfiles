@@ -103,9 +103,11 @@ command = '''herdr pane list --workspace "$HERDR_ACTIVE_WORKSPACE_ID" | jq -r --
 prompt_new_tab_name = false
 # tab bar 放下面, 對應 tmux status bar
 tab_bar_position = "bottom"
-# tmux 風格分隔線: 無外框, pane 之間共用邊線
-pane_outer_borders = false
-pane_gaps = false
+# pane 之間留間距, 外圍也畫框
+pane_outer_borders = true
+pane_gaps = true
+# 關閉 pane scrollbar
+pane_scrollbars = false
 
 
 #-------------------------------------------------------------------------------
